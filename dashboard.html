@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Management</title>
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="/css/animations.css">
+    <link rel="stylesheet" href="/css/smooth-animations.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="icon" href="imgs/logo.png" type="image/png">
+</head>
+
+<body>
+    <header class="header-container">
+        <div class="header-left" id="head_contain">
+            <button id="menu-button">☰ </button>
+            <h2>Task Management</h2>
+        </div>
+        <div class="header-right">
+            <button id="theme-toggle" class="theme-toggle-btn" title="Toggle dark/light mode">
+                <i class='bx bx-moon' id="theme-icon"></i>
+            </button>
+            <i class='bx bxs-user-circle user'></i>
+            <p id="userName">Profile Name</p>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <!-- Mobile Navigation Overlay -->
+        <div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+        
+        <nav class="nav-contain" id="nav">
+            <!-- Mobile Close Button -->
+            <button class="mobile-nav-close" id="mobileNavClose" style="display: none;">
+                <i class='bx bx-x'></i>
+            </button>
+            
+            <ul>
+                <li class="create_task icons">
+                    <i class='bx bx-plus'></i>
+                    <p> Create</p>
+                </li>
+                <li class="all_task icons">
+                    <i class='bx bx-task'></i>
+                    <p>All Tasks</p>
+                </li>
+                <li class="group">
+                    <div class="category icons">
+                        <i class='bx bx-category'></i>
+                        <p>Category</p>
+                        <i class='bx bx-chevron-down ' id="icon_down"></i>
+                    </div>
+                    <div id="small-category"></div>
+                </li>
+                <li class="create_category icons">
+                    <i class='bx bx-plus'></i>
+                    <p>Create Category</p>
+                </li>
+                <li class="reminder icons">
+                    <i class='bx bx-bell'></i>
+                    <p> Remind</p>
+                </li>
+                <li class="rate icons">
+                    <i class='bx bx-star'></i>
+                    <p>Performance</p>
+                </li>
+                <li class="profile icons">
+                    <i class='bx bxs-user'></i>
+                    <p>Profile</p>
+                </li>
+                <li class="setting icons">
+                    <i class='bx bx-cog'></i>
+                    <p>Setting</p>
+                </li>
+            </ul>
+            <div class="logout icons">
+                <i class='bx bx-log-out'></i>
+                <p>Logout</p>
+            </div>
+        </nav>
+
+        <section class="modal-overlay" id="category-modal" aria-hidden="true">
+            <div class="modal-card">
+                <div class="section-title">
+                    <h3>Create new category</h3>
+                </div>
+                <form id="category-form">
+                    <input id="category-name" type="text" class="smooth-input" placeholder="Enter name" required
+                        maxlength="32">
+                    <div class="modal-actions">
+                        <button type="button" class="cancel enhanced-btn" data-close-category>Cancel</button>
+                        <button type="submit" class="done enhanced-btn">Done</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <section class="modal-overlay" id="settings-modal" aria-hidden="true">
+            <div class="modal-card">
+                <div class="section-title">
+                    <h3>Settings</h3>
+                </div>
+                <form id="settings-form">
+                    <div class="settings-section">
+                        <h4>Appearance</h4>
+                        <div class="setting-item">
+                            <label for="theme-select">Theme</label>
+                            <select id="theme-select" class="custom-select">
+                                <option value="light">Light Mode</option>
+                                <option value="dark">Dark Mode</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <label>
+                                <input type="checkbox" id="compact-view" name="compact-view">
+                                Compact task view
+                            </label>
+                        </div>
+                    </div>              
+                    <div class="settings-section">
+                        <h4>Notifications & Reminders</h4>
+                        <div class="setting-item">
+                            <label>
+                                <input type="checkbox" id="due-date-alerts" name="due-date-alerts" checked>
+                                Due date alerts (1 day before)
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <label>
+                                <input type="checkbox" id="overdue-notifications" name="overdue-notifications" checked>
+                                Overdue task notifications
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <label>
+                                <input type="checkbox" id="daily-summary" name="daily-summary">
+                                Daily task summary email
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h4>Data & Privacy</h4>
+                        <div class="setting-item">
+                            <label>
+                                <input type="checkbox" id="data-sync" name="data-sync" checked>
+                                Sync data across devices
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <label>
+                                <input type="checkbox" id="analytics" name="analytics">
+                                Share anonymous usage data
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <button type="button" id="export-data" class="export-btn">Export All Tasks</button>
+                            <button type="button" id="clear-data" class="clear-btn">Clear All Data</button>
+                        </div>
+                    </div>
+                    
+                    <div class="modal-actions">
+                        <button type="button" class="cancel enhanced-btn" data-close-settings>Cancel</button>
+                        <button type="submit" class="done enhanced-btn">Save Settings</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <div class="main-content-container">
+            <div class="main-top">
+                <div class="summary-card-container">
+                    <div class="summary-card all card-entrance smooth-hover" style="background-color:#34cdfa;">
+                        <h4>All Task <span>0</span></h4>
+                    </div>
+                    <div class="summary-card done card-entrance smooth-hover" style="background-color: #afd56c;">
+                        <h4>Done <span>0</span></h4>
+                    </div>
+                    <div class="summary-card progress card-entrance smooth-hover" style="background-color:#07b1ef;">
+                        <h4>In Progress <span>0</span></h4>
+                    </div>
+                    <div class="summary-card todo card-entrance smooth-hover"
+                        style="background-color: rgba(255, 0, 0, 0.667)">
+                        <h4>Todo <span>0</span></h4>
+                    </div>
+                </div>
+                <div class="search-box">
+                    <div class="input-wrapper">
+                        <input type="text" id="categorySearch" placeholder="Search task name here...">
+                        <button class="Submit" id="searchBtn">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+                    <div class="filter-group">
+                        <select id="statusFilter" class="custom-select">
+                            <option value="">Filter by Status</option>
+                            <option value="todo">To Do</option>
+                            <option value="in-progress">In-progress</option>
+                            <option value="done">Done</option>
+                        </select>
+
+                        <select id="priorityFilter" class="custom-select">
+                            <option value="">Filter by Priority</option>
+                            <option value="high">High</option>
+                            <option value="medium">Medium</option>
+                            <option value="low">Low</option>
+                        </select>
+
+                        <select id="categoryFilter" class="custom-select"></select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- >>>>>>>>>>>>>>>>>>>>>>>> Task Table >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> -->
+            <main class="mian-button"> <b>Task Table</b>
+                <table>
+                    <thead>
+                        <tr>
+                            <th class="boder_th">NO</th>
+                            <th>Name</th>
+                            <th>Status</th>
+                            <th>Priority</th>
+                            <th>Category</th>
+                            <th>Due Date</th>
+                            <th>Action</th>
+                            <th class="boder-remark">Remark</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Tasks will be loaded here by JavaScript -->
+                    </tbody>
+                </table>
+                <div style="text-align:center; margin:30px 0;">
+                </div>
+            </main>
+
+            <form class="task-form">
+                <div class="create_task_header">
+                    <h2 class="create_task_title">Create New Task</h2>
+                    <button type="button" class="create-task-btn-close"></button>
+                </div>
+                <div class="create_task_body">
+                    <div class="form-group  length">
+                        <label for="taskName">Task Name</label>
+                        <input type="text" id="taskName" name="taskName" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="priority">Priority</label>
+                            <select id="priority" name="priority" required>
+                                <option value="" selected disabled>-- Select Priority --</option>
+                                <option value="low">Low</option>
+                                <option value="medium">Medium</option>
+                                <option value="high">High</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="category">Category</label>
+                            <select id="category" name="category" required>
+                                <option value="" selected disabled>-- Select Status --</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group length">
+                        <label for="dueDate">Due Date</label>
+                        <input type="date" id="dueDate" name="dueDate" required>
+                    </div>
+
+                    <div class="form-group length">
+                        <label for="remark">Remark</label>
+                        <textarea id="remark" name="remark" placeholder="Optional notes..."></textarea>
+                    </div>
+                    <button type="submit" id="create_task_btn">Create Task</button>
+                </div>
+            </form>
+
+
+
+            <div class="completed-rate">
+                <!-- Task Summary Cards -->
+
+
+                <div id="rate-cards">
+                    <div class="rate-card allTasks">
+                        <p>Total Tasks</p>
+                        <h2 id="rate-all-tasks">0</h2>
+                    </div>
+                    <div class="rate-card completed">
+                        <p>Completed</p>
+                        <h2 id="rate-completed-tasks">0</h2>
+                    </div>
+                    <div class="rate-card incomplete">
+                        <p>Incomplete</p>
+                        <h2 id="rate-incomplete-tasks">0</h2>
+                    </div>
+                </div>
+
+                <!-- Chart + Table -->
+                <div id="rate-content">
+                    <!-- Pie Chart -->
+                    <div id="rate-chart-container">
+                        <h3>Task Completion Rate</h3>
+                        <canvas id="rate-taskChart"></canvas>
+                    </div>
+
+                    <!-- Task Table -->
+                    <div id="rate-table-container">
+                        <div id="rate-table-header">
+                            <h3>Task List</h3>
+                            <div>
+                                <button class="rate-completed-btn">Completed</button>
+                                <button class="rate-incomplete-btn">Incomplete</button>
+                            </div>
+                        </div>
+
+                        <!--  SCROLL WRAPPER -->
+                        <div id="rate-table-scroll">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Task Name</th>
+                                        <th>Status</th>
+                                        <th>Category</th>
+                                        <th>Remark</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="rate-task-table-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+
+
+
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script type="module" src="js/firebase-config.js"></script>
+    <script type="module" src="js/login-signup.js"></script>
+    <script type="module" src="js/dashboard.js"></script>
+    <script src="js/navigation-init.js"></script>
+</body>
+
+</html>
